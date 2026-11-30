@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-stroke {
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 0 rgba(10, 20, 36, 0.92),
+    0 0 12px rgba(10, 20, 36, 0.6);
+}
+
+/* Distinct bold manga/anime display lettering for Elite Anime Wave cut-ins */
+.font-anime {
+  font-family: 'Bungee', 'Black Ops One', 'Noto Sans JP', Impact, 'Arial Black', sans-serif;
+  letter-spacing: 0.04em;
+  text-shadow:
+    3px 3px 0 #070b14,
+    -2px -2px 0 #070b14,
+    2px -2px 0 #070b14,
+    -2px 2px 0 #070b14,
+    0 6px 18px rgba(244, 63, 94, 0.55);
+}
+
+@keyframes hudImpactShake {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  12% { transform: translate3d(-9px, 5px, 0) rotate(-0.8deg); }
+  25% { transform: translate3d(9px, -6px, 0) rotate(0.7deg); }
+  38% { transform: translate3d(-7px, -4px, 0) rotate(-0.5deg); }
+  52% { transform: translate3d(6px, 4px, 0) rotate(0.4deg); }
+  68% { transform: translate3d(-4px, 2px, 0) rotate(-0.2deg); }
+  84% { transform: translate3d(2px, -2px, 0) rotate(0.1deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes animeCutInSlam {
+  0% {
+    opacity: 0;
+    transform: translateX(-18%) skewX(-12deg) scale(1.16);
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(1.5%) skewX(-8deg) scale(1.02);
+  }
+  30% {
+    transform: translateX(0%) skewX(-6deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0%) skewX(-6deg) scale(1);
+  }
+}
+
+@keyframes animeShockFlash {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+.animate-hud-shake {
+  animation: hudImpactShake 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-anime-cutin {
+  animation: animeCutInSlam 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shock-flash {
+  animation: animeShockFlash 0.55s ease-out forwards;
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Frostbound: Snowman Survivor",
+  "description": "A cozy 3D isometric snowman survivor game featuring 260+ unique animated winter foes, prop ranking and modifications, combo multipliers, procedural synth audio, and interactive winter arenas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
